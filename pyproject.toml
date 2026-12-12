@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "naparimer"
-version = "0.1.0"
+version = "0.1.1"
 description = "napari reader and mosaic tools for zarr microscope data (_cN.zarr channel sets and the older interleaved format)."
 readme = "README.md"
 requires-python = ">=3.10"

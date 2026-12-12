@@ -1,9 +1,9 @@
 @echo off
 setlocal
 rem Opens napari (with the Mosaic menu) from a conda environment.
-rem Usage: open_naparimer.bat [environment]   (default "cellpose")
+rem Usage: open_naparimer.bat [environment]   (default "naparimer")
 
-set "ENV_NAME=cellpose"
+set "ENV_NAME=naparimer"
 if not "%~1"=="" set "ENV_NAME=%~1"
 
 set "CONDA_ROOT="

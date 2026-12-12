@@ -2,12 +2,12 @@
 setlocal
 rem ------------------------------------------------------------
 rem  Installs naparimer (this repository) into a conda environment.
-rem  Usage:  install_naparimer.bat            (environment "cellpose")
-rem          install_naparimer.bat myenv      (another environment)
+rem  Usage:  install_naparimer.bat            (environment "naparimer")
+rem          install_naparimer.bat cellpose   (another environment)
 rem  Safe to run again, e.g. after pulling new changes.
 rem ------------------------------------------------------------
 
-set "ENV_NAME=cellpose"
+set "ENV_NAME=naparimer"
 if not "%~1"=="" set "ENV_NAME=%~1"
 rem Repository folder = the folder above this script.
 for %%I in ("%~dp0..") do set "REPO=%%~fI"
@@ -54,9 +54,12 @@ if errorlevel 1 (
   )
 )
 
-echo [3/3] Setting napari reader preferences ...
+echo [3/3] Setting napari reader preferences and making a Desktop launcher ...
 naparimer --setup
 
 echo.
-echo Done. Start napari with open_naparimer.bat (or run: naparimer).
+naparimer --shortcut
+echo.
+echo Done. Start napari with the naparimer launcher on your Desktop
+echo (or open_naparimer.bat %ENV_NAME%, or run: naparimer).
 pause

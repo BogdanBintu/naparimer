@@ -37,6 +37,18 @@ Into a fresh environment (also installs napari and Qt):
 conda create -n naparimer python=3.12
 conda activate naparimer
 pip install "naparimer[all] @ git+https://github.com/BogdanBintu/naparimer.git"
+naparimer --shortcut
+```
+
+`naparimer --shortcut` puts a `naparimer.bat` launcher on the Desktop that
+opens napari from that environment (whatever it is called), so from then on
+a double-click is enough.
+
+To update to the latest version later:
+
+```
+conda activate naparimer
+pip install --upgrade "naparimer[all] @ git+https://github.com/BogdanBintu/naparimer.git"
 ```
 
 For a copy you can edit (changes apply on the next napari start):
@@ -46,9 +58,9 @@ git clone https://github.com/BogdanBintu/naparimer.git
 pip install -e naparimer
 ```
 
-On Windows with Anaconda, `windows\install_naparimer.bat [env]` does the
-editable install into a conda environment (default `cellpose`), and
-`windows\open_naparimer.bat [env]` starts napari.
+In a clone on Windows, `windows\install_naparimer.bat [env]` does the editable
+install into an existing conda environment (default `naparimer`) and makes
+the Desktop launcher; `windows\open_naparimer.bat [env]` starts napari.
 
 ## Use
 
@@ -56,6 +68,7 @@ editable install into a conda environment (default `cellpose`), and
 naparimer              # napari with the Mosaic menu
 naparimer X_c1.zarr    # ... and open files
 naparimer --setup      # only set napari's reader preferences
+naparimer --shortcut   # Desktop launcher for the current environment
 ```
 
 `naparimer` sets napari's reader preferences each time it starts, so
