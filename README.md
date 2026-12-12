@@ -28,7 +28,7 @@ napari tools for the lab's zarr microscope data:
 Into an existing environment that has napari:
 
 ```
-pip install "git+https://github.com/<owner>/naparimer.git"
+pip install "git+https://github.com/BogdanBintu/naparimer.git"
 ```
 
 Into a fresh environment (also installs napari and Qt):
@@ -36,13 +36,13 @@ Into a fresh environment (also installs napari and Qt):
 ```
 conda create -n naparimer python=3.12
 conda activate naparimer
-pip install "naparimer[all] @ git+https://github.com/<owner>/naparimer.git"
+pip install "naparimer[all] @ git+https://github.com/BogdanBintu/naparimer.git"
 ```
 
 For a copy you can edit (changes apply on the next napari start):
 
 ```
-git clone https://github.com/<owner>/naparimer.git
+git clone https://github.com/BogdanBintu/naparimer.git
 pip install -e naparimer
 ```
 
