@@ -1,0 +1,17 @@
+name: naparimer
+display_name: naparimer
+contributions:
+  commands:
+    - id: naparimer.get_reader
+      python_name: naparimer._reader:get_reader
+      title: Open XXX_cN.zarr channel sets and old-format XXX.zarr
+    - id: naparimer.make_mosaic
+      python_name: naparimer._mosaic_gui:make_mosaic_command
+      title: Make mosaic...
+  readers:
+    - command: naparimer.get_reader
+      filename_patterns: ["*.zarr", "*.xml"]
+      accepts_directories: true
+  menus:
+    napari/file/io_utilities:
+      - command: naparimer.make_mosaic

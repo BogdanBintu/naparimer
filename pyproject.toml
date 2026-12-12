@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "naparimer"
+version = "0.1.0"
+description = "napari reader and mosaic tools for zarr microscope data (_cN.zarr channel sets and the older interleaved format)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "napari>=0.5",
+    "npe2",
+    "zarr>=3",
+    "dask",
+    "numpy",
+    "qtpy",
+    "tifffile",
+    "pillow",
+]
+classifiers = ["Framework :: napari"]
+
+[project.optional-dependencies]
+# Qt bindings and napari's usual extras, for a fresh environment.
+all = ["napari[all]"]
+# PNGs are drawn with matplotlib when it is installed (else Pillow).
+mpl = ["matplotlib"]
+test = ["pytest"]
+
+[project.scripts]
+naparimer = "naparimer.launch:main"
+
+[project.entry-points."napari.manifest"]
+naparimer = "naparimer:napari.yaml"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+naparimer = ["napari.yaml"]
